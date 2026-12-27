@@ -62,4 +62,38 @@ prochainId++;
 etudiants.Add(nouveau);
 return Results.Created($"/api/etudiants/{nouveau.Id}", new { message = "Étudiant ajouté avec succès", data = nouveau });
 });
+
+// MODIFIER un étudiant
+app.MapPut("/api/etudiants/{id:int}", (int id, Etudiant modifie) =>
+{
+    var etudiant = etudiants.FirstOrDefault(e => e.Id == id);
+    if (etudiant is null)
+    {
+        return Results.NotFound(new { message = $"Aucun étudiant avec l'Id {id}" });
+    }
+    var erreurs = Valider(modifie);
+    if (erreurs.Count > 0)
+    {
+        return Results.BadRequest(new { message = "Données invalides", erreurs });
+    }
+    etudiant.Nom = modifie.Nom;
+    etudiant.Prenom = modifie.Prenom;
+    etudiant.Email = modifie.Email;
+    etudiant.Filiere = modifie.Filiere;
+    etudiant.Age = modifie.Age;
+    return Results.Ok(new { message = "Étudiant modifié avec succès", data = etudiant });
+});
+
+
+// SUPPRIMER un étudiant
+app.MapDelete("/api/etudiants/{id:int}", (int id) =>
+{
+    var etudiant = etudiants.FirstOrDefault(e => e.Id == id);
+    if (etudiant is null)
+    {
+        return Results.NotFound(new { message = $"Aucun étudiant avec l'Id {id}" });
+    }
+    etudiants.Remove(etudiant);
+    return Results.Ok(new { message = "Étudiant supprimé avec succès" });
+});
 app.Run();

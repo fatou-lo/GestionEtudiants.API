@@ -27,3 +27,19 @@ Content-Type: application/json
   "filiere": "Gestion",
   "age": 5
 }
+
+
+### Modifier un étudiant
+PUT {{url}}/api/etudiants/1
+Content-Type: application/json
+
+{
+  "nom": "Diop",
+  "prenom": "Awa",
+  "email": "awa.diop@exemple.com",
+  "filiere": "Cybersécurité",
+  "age": 21
+}
+
+### Supprimer un étudiant
+DELETE {{url}}/api/etudiants/2
