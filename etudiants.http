@@ -2,4 +2,28 @@
 ### Lire tous les étudiants
 GET {{url}}/api/etudiants
 ### Lire un étudiant
-GET {{url}}/api/etudiants/99
+GET {{url}}/api/etudiants/1
+
+
+### Ajouter un étudiant
+POST {{url}}/api/etudiants
+Content-Type: application/json
+
+{
+  "nom": "Fall",
+  "prenom": "Ibrahima",
+  "email": "ibrahima.fall@exemple.com",
+  "filiere": "Réseaux",
+  "age": 23
+}
+### Ajouter un étudiant invalide
+POST {{url}}/api/etudiants
+Content-Type: application/json
+
+{
+  "nom": "",
+  "prenom": "Test",
+  "email": "pas-un-email",
+  "filiere": "Gestion",
+  "age": 5
+}

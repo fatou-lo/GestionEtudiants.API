@@ -33,4 +33,33 @@ return Results.NotFound(new { message = $"Aucun étudiant avec l'Id {id}" });
 }
 return Results.Ok(new { message = "Étudiant trouvé", data = etudiant });
 });
+
+
+// VÉRIFIER les données d'un étudiant : renvoie la liste des erreurs
+List<string> Valider(Etudiant e)
+{
+var erreurs = new List<string>();
+
+if (string.IsNullOrWhiteSpace(e.Nom)) erreurs.Add("Le nom est obligatoire.");
+if (string.IsNullOrWhiteSpace(e.Prenom)) erreurs.Add("Le prénom est obligatoire.");
+if (string.IsNullOrWhiteSpace(e.Filiere)) erreurs.Add("La filière est obligatoire.");
+if (string.IsNullOrWhiteSpace(e.Email) || !e.Email.Contains('@')) erreurs.Add("L'email n'est pas valide.");
+if (e.Age < 16 || e.Age > 100) erreurs.Add("L'âge doit être compris entre 16 et 100.");
+    return erreurs;
+}
+
+
+// AJOUTER un étudiant
+app.MapPost("/api/etudiants", (Etudiant nouveau) =>
+{
+var erreurs = Valider(nouveau);
+if (erreurs.Count > 0)
+{
+return Results.BadRequest(new { message = "Données invalides", erreurs });
+}
+nouveau.Id = prochainId;
+prochainId++;
+etudiants.Add(nouveau);
+return Results.Created($"/api/etudiants/{nouveau.Id}", new { message = "Étudiant ajouté avec succès", data = nouveau });
+});
 app.Run();
