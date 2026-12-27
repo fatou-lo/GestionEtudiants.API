@@ -1,0 +1,5 @@
+@url = http://localhost:5090
+### Lire tous les étudiants
+GET {{url}}/api/etudiants
+### Lire un étudiant
+GET {{url}}/api/etudiants/1
