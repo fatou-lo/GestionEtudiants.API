@@ -43,3 +43,7 @@ Content-Type: application/json
 
 ### Supprimer un étudiant
 DELETE {{url}}/api/etudiants/2
+
+
+### Filtrer par filière
+GET {{url}}/api/etudiants?filiere=informatique

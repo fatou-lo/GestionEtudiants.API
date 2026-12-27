@@ -14,10 +14,17 @@ Filiere = "Gestion", Age = 22 },
 // Le prochain Id à attribuer
 var prochainId = 4;
 app.MapGet("/", () => "Bienvenue dans l'API GestionEtudiants !");
-// LIRE TOUS les étudiants
-app.MapGet("/api/etudiants", () =>
+// LIRE TOUS les étudiants, avec un filtre facultatif par filière
+app.MapGet("/api/etudiants", (string? filiere) =>
 {
-    return Results.Ok(new { message = "Étudiants récupérés avec succès", data = etudiants });
+    var resultat = etudiants;
+    if (!string.IsNullOrWhiteSpace(filiere))
+    {
+        resultat = etudiants
+            .Where(e => e.Filiere.Equals(filiere, StringComparison.OrdinalIgnoreCase))
+            .ToList();
+    }
+    return Results.Ok(new { message = "Étudiants récupérés avec succès", data = resultat });
 });
 
 
