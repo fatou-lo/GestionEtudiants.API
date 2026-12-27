@@ -2,4 +2,4 @@
 ### Lire tous les étudiants
 GET {{url}}/api/etudiants
 ### Lire un étudiant
-GET {{url}}/api/etudiants/1
+GET {{url}}/api/etudiants/99

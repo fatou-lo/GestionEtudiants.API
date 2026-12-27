@@ -19,4 +19,18 @@ app.MapGet("/api/etudiants", () =>
 {
     return Results.Ok(new { message = "Étudiants récupérés avec succès", data = etudiants });
 });
+
+
+
+// LIRE UN étudiant par son Id
+app.MapGet("/api/etudiants/{id:int}", (int id) =>
+{
+var etudiant = etudiants.FirstOrDefault(e => e.Id == id);
+
+if (etudiant is null)
+{
+return Results.NotFound(new { message = $"Aucun étudiant avec l'Id {id}" });
+}
+return Results.Ok(new { message = "Étudiant trouvé", data = etudiant });
+});
 app.Run();
